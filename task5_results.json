@@ -1,0 +1,25 @@
+{
+  "calibration": {
+    "method": "isotonic",
+    "brier_before": 0.12402400173073844,
+    "brier_after": 0.0984866186857217
+  },
+  "uncertainty": {
+    "metric": "recall_at_15",
+    "point": 0.5354449472096531,
+    "ci_low": 0.5082905640537766,
+    "ci_high": 0.5667178773250737,
+    "n_resamples": 500
+  },
+  "error_by_group": {
+    "group_col": "pickup_zone_type",
+    "miss_rate_by_zone": {
+      "airport": 0.08064516129032258,
+      "downtown": 0.6774193548387096,
+      "midtown": 0.8247422680412371,
+      "new_city": 0.27918781725888325,
+      "suburb": 0.21367521367521367
+    },
+    "worst_zone": "midtown"
+  }
+}
