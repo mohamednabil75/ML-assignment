@@ -37,9 +37,9 @@
     "interpretation": "informative"
   },
   "confounding": {
-    "global_slope": -0.17822435032197467,
-    "within_slope": 0.4763805276469915,
-    "confounder": "pickup_zone"
+    "global_slope": -0.17822435032197473,
+    "within_slope": 0.476429883696878,
+    "confounder": "zone_type"
   },
   "validation": {
     "logistic": {
