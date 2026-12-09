@@ -1,14 +1,15 @@
 import argparse
 from pathlib import Path
+import sys
 import joblib
 import numpy as np
 import pandas as pd
 
-ZONE_MAPPING = {
-    "New Cairo": "New Cairo District",
-    "Garden City": "Garden City District",
-    "Qalyub": "Qalyub District",
-}
+REPO_DIR = Path(__file__).resolve().parent
+if str(REPO_DIR) not in sys.path:
+    sys.path.insert(0, str(REPO_DIR))
+
+from features import prep
 
 FEATURE_COLS = [
     "pickup_zone",
@@ -27,17 +28,7 @@ FEATURE_COLS = [
 
 
 def repair_raw_inputs(df: pd.DataFrame, drivers_df: pd.DataFrame) -> pd.DataFrame:
-    out = df.copy()
-
-    for col in ["pickup_zone", "dropoff_zone"]:
-        if col in out.columns:
-            out[col] = out[col].replace(ZONE_MAPPING)
-
-    if "est_fare" in out.columns:
-        fare_num = pd.to_numeric(out["est_fare"], errors="coerce")
-        mask_piasters = fare_num > 1000
-        fare_num.loc[mask_piasters] = fare_num.loc[mask_piasters] / 100.0
-        out["est_fare"] = fare_num
+    out = prep(df)
 
     if "rating_avg" not in out.columns:
         drivers_clean = drivers_df[["driver_id", "rating_avg"]].drop_duplicates("driver_id")
@@ -59,9 +50,8 @@ def main() -> None:
     parser.add_argument("--output", required=True, help="Path to output CSV")
     args = parser.parse_args()
 
-    repo_dir = Path(__file__).resolve().parent
-    model = joblib.load(repo_dir / "model_hgb.joblib")
-    drivers_df = pd.read_csv(repo_dir / "drivers_lookup.csv")
+    model = joblib.load(REPO_DIR / "model_hgb.joblib")
+    drivers_df = pd.read_csv(REPO_DIR / "drivers_lookup.csv")
 
     df_in = pd.read_csv(args.input)
     df_feat = repair_raw_inputs(df_in, drivers_df)

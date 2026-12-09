@@ -1,7 +1,7 @@
 {
   "team_id": "<leader 8-digit ID, string>",
   "version": null,
-  "self_reported_holdout_recall": null,
+  "self_reported_holdout_recall": 0.5982772122161315,
   "join": {
     "unmatched_before": 0.11606510969568294,
     "unmatched_zones": [
@@ -17,11 +17,8 @@
   },
   "leakage": {
     "columns_removed": [
-      "request_failed",
       "actual_trip_time_min",
-      "cancel_reason",
-      "trip_rating",
-      "support_ticket_flag"
+      "trip_rating"
     ],
     "single_feature_auc": {
       "actual_trip_time_min": null,
@@ -30,11 +27,11 @@
     }
   },
   "mnar": {
-    "weather_missing_share": null,
-    "weather_missing_fail_diff": null,
-    "rating_missing_share": null,
-    "rating_missing_fail_diff": null,
-    "interpretation": "informative or random"
+    "weather_missing_share": 0.06882519462137296,
+    "weather_missing_fail_diff": 0.03631414340887812,
+    "rating_missing_share": 0.09953998584571833,
+    "rating_missing_fail_diff": 0.03792975064782328,
+    "interpretation": "informative"
   },
   "confounding": {
     "global_slope": -0.17822435032197473,
@@ -43,68 +40,112 @@
   },
   "validation": {
     "logistic": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.8258652645709812,
+      "recall_at_15": 0.3813625685199687,
+      "brier": 0.13006808659201885,
+      "cost": 0.41065109695682944
     },
     "hgb": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.9274145206398926,
+      "recall_at_15": 0.5982772122161315,
+      "brier": 0.0775542097935116,
+      "cost": 0.2521231422505308
     },
     "knn_fixed": {
-      "k": null,
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "k": 25,
+      "auc": 0.8904526233359435,
+      "recall_at_15": 0.5426781519185592,
+      "brier": 0.09450077848549188,
+      "cost": 0.29865534324133053
     },
     "local_k": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.8079564157064549,
+      "recall_at_15": 0.43226311667971806,
+      "brier": 0.13172273935929063,
+      "cost": 0.43612880396319886
     },
     "nn": {
-      "auc": null,
-      "recall_at_15": null,
-      "hidden_layers": [],
-      "early_stopping": null
+      "auc": 0.9092229555878734,
+      "recall_at_15": 0.5693030540328896,
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "early_stopping": true
     }
   },
-  "knn_scaling": "scaled or unscaled",
+  "knn_scaling": "unscaled",
   "investigation": {
-    "recall_before_fix": null,
-    "recall_after_fix": null
+    "recall_before_fix": 0.5384615384615384,
+    "recall_after_fix": 0.6576168929110106
   },
   "local_k": {
     "k_selected_on": "train_only",
-    "n_resamples": null,
-    "delta_cost_mean": null,
-    "delta_cost_std": null,
-    "claim": "improves / no difference / worse",
-    "mean_k_by_zone_type": {},
-    "failure_case_trip_ids": [],
-    "failure_reasons": []
+    "n_resamples": 5,
+    "delta_cost_mean": 0.03713139891483841,
+    "delta_cost_std": 0.008032199770519317,
+    "claim": "worse",
+    "mean_k_by_zone_type": {
+      "airport": 9.8216,
+      "downtown": 5.917,
+      "midtown": 11.1059,
+      "new_city": 10.7138,
+      "suburb": 10.0759
+    },
+    "failure_case_trip_ids": [
+      122626,
+      128133,
+      128090
+    ],
+    "failure_reasons": [
+      "Trip 122626 actually failed (1) but got p_fail=0.0 because its 3 nearest consensus neighbors pointed to low risk while missing pickup_zone, surge_multiplier=1.7, and eta_estimate_min=12.3 min still caused failure.",
+      "Trip 128133 actually failed (1) with p_fail=0.0 despite clear weather and rating_avg=4.35 because local 3-neighbor consensus missed the 11.69 km trip and 10.1 min ETA risk.",
+      "Trip 128090 actually failed (1) with p_fail=0.0 because averaging only 3 nearest consensus scores overlooked the missing pickup_zone, 1.6 surge, and 10.5 min ETA."
+    ]
   },
   "segment_interpretations": {
-    "0": "one sentence of at least 8 words with the numbers that justify it"
+    "0": "Frequent Regulars make up 33.43% of customers with an average of 9.25 trips, 94.86 EGP fare, and 56.01% cash share.",
+    "1": "Cash Casuals account for 22.69% of customers with 2.53 average trips, 95.44 EGP fare, and a high 85.02% cash share.",
+    "2": "Long-Trip Non-Cash Riders represent 25.67% of customers with 138.58 EGP mean fare, 13.25 km distance, and a low 13.04% cash share.",
+    "3": "Night-Time High-Risk Riders form 18.21% of customers with an 86.05% night share, 82.27 EGP fare, and a 29.15% failure rate."
   },
   "review_disagreements": [
     {
-      "review_id": null,
-      "nb_pred": "",
-      "svm_pred": "",
-      "why": ""
+      "review_id": 2855,
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes overweighted isolated positive phrases like great and nice, whereas Linear SVM captured the dominant negative complaints such as gross, stale, and disappointment."
+    },
+    {
+      "review_id": 4408,
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes misread the long narrative tone as positive, whereas Linear SVM caught the strong negative signals like trash, disgust, and poor service."
+    },
+    {
+      "review_id": 201,
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "Naive Bayes predicted very good due to strong positive words like good, outstanding, and delicious, while Linear SVM picked up negative details like lousy and bug yet still stayed positive."
+    },
+    {
+      "review_id": 2632,
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "Naive Bayes leaned toward very good from words like upscale, best, and nice, whereas Linear SVM moderated the score to good on complaints like snobby and forty-five minutes."
+    },
+    {
+      "review_id": 1613,
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes favored positive cues like beautiful, excellent, and good, whereas Linear SVM captured the strong negative phrases bland, stale, and will not go back."
     }
   ],
   "nn_scaling": {
-    "auc_scaled": null,
-    "auc_unscaled": null
+    "auc_scaled": 0.9092229555878734,
+    "auc_unscaled": 0.8983020024611255
   },
-  "nn_decision": "deploy or do_not_deploy",
+  "nn_decision": "do_not_deploy",
   "segmentation": {
     "method": "kmeans",
     "k": 4,
@@ -115,40 +156,64 @@
       "cash_share"
     ],
     "scaled": true,
-    "silhouette": 0.0,
-    "stability_ari": 0.0,
+    "silhouette": 0.29277518146138143,
+    "stability_ari": 0.9912760555312585,
     "stability_method": "mean ARI between 5 random seeds"
   },
   "decision": {
     "rules_version": "V4",
-    "policy_name": "",
+    "policy_name": "proposed",
     "public_holdout": {
-      "n_requests": 0,
-      "capacity": 0,
-      "budget": 0,
-      "n_actions": 0,
-      "total_cost": 0,
+      "n_requests": 2958,
+      "capacity": 443,
+      "budget": 8874,
+      "n_actions": 340,
+      "total_cost": 8870.0,
       "est_benefit": {
-        "no_action": 0,
-        "top_risk_contact": 0,
-        "cost_aware": 0,
-        "proposed": 0
+        "no_action": 0.0,
+        "top_risk_contact": 4188.3974,
+        "cost_aware": 10150.3978,
+        "proposed": 10566.0658
       }
     },
     "segments_analysis": {
-      "validation": "",
-      "policy_without_segments_sim": 0,
-      "policy_with_segments_sim": 0,
-      "difference": 0,
-      "difference_std": 0,
-      "claim": "no_difference",
-      "explanation": "",
+      "validation": "recent_labelled",
+      "policy_without_segments_sim": 8900.0,
+      "policy_with_segments_sim": 8607.0,
+      "difference": -293.0,
+      "difference_std": 96.5503,
+      "claim": "hurts",
+      "explanation": "Simulated benefit on recent_labelled using customer history from trips.csv only; evaluated with 2-std bootstrap rule.",
       "segment_table": [
         {
+          "cluster": -1,
+          "n_requests": 83,
+          "mean_est_loss": 53.253,
+          "share_actioned": 0.0
+        },
+        {
           "cluster": 0,
-          "n_requests": 0,
-          "mean_est_loss": 0,
-          "share_actioned": 0
+          "n_requests": 1523,
+          "mean_est_loss": 138.4636,
+          "share_actioned": 0.1615
+        },
+        {
+          "cluster": 1,
+          "n_requests": 395,
+          "mean_est_loss": 77.5949,
+          "share_actioned": 0.0557
+        },
+        {
+          "cluster": 2,
+          "n_requests": 546,
+          "mean_est_loss": 99.6886,
+          "share_actioned": 0.0495
+        },
+        {
+          "cluster": 3,
+          "n_requests": 411,
+          "mean_est_loss": 90.5596,
+          "share_actioned": 0.1095
         }
       ]
     },
