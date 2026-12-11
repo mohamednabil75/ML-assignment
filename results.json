@@ -1,7 +1,7 @@
 {
   "team_id": "<leader 8-digit ID, string>",
   "version": null,
-  "self_reported_holdout_recall": 0.5982772122161315,
+  "self_reported_holdout_recall": 0.5935787000783085,
   "join": {
     "unmatched_before": 0.11606510969568294,
     "unmatched_zones": [
@@ -18,7 +18,9 @@
   "leakage": {
     "columns_removed": [
       "actual_trip_time_min",
-      "trip_rating"
+      "trip_rating",
+      "cancel_reason",
+      "support_ticket_flag"
     ],
     "single_feature_auc": {
       "actual_trip_time_min": null,
@@ -42,14 +44,14 @@
     "logistic": {
       "auc": 0.8258652645709812,
       "recall_at_15": 0.3813625685199687,
-      "brier": 0.13006808659201885,
+      "brier": 0.13006808659201308,
       "cost": 0.41065109695682944
     },
     "hgb": {
-      "auc": 0.9274145206398926,
-      "recall_at_15": 0.5982772122161315,
-      "brier": 0.0775542097935116,
-      "cost": 0.2521231422505308
+      "auc": 0.9276039825483836,
+      "recall_at_15": 0.5935787000783085,
+      "brier": 0.07766905045885843,
+      "cost": 0.25831564048124556
     },
     "knn_fixed": {
       "k": 25,
@@ -76,7 +78,7 @@
   },
   "knn_scaling": "unscaled",
   "investigation": {
-    "recall_before_fix": 0.5384615384615384,
+    "recall_before_fix": 0.526395173453997,
     "recall_after_fix": 0.6576168929110106
   },
   "local_k": {
@@ -171,18 +173,18 @@
       "total_cost": 8870.0,
       "est_benefit": {
         "no_action": 0.0,
-        "top_risk_contact": 4188.3974,
-        "cost_aware": 10150.3978,
-        "proposed": 10566.0658
+        "top_risk_contact": 4231.0578,
+        "cost_aware": 10286.6804,
+        "proposed": 10705.2533
       }
     },
     "segments_analysis": {
       "validation": "recent_labelled",
-      "policy_without_segments_sim": 8900.0,
-      "policy_with_segments_sim": 8607.0,
-      "difference": -293.0,
-      "difference_std": 96.5503,
-      "claim": "hurts",
+      "policy_without_segments_sim": 8794.0,
+      "policy_with_segments_sim": 8682.0,
+      "difference": -112.0,
+      "difference_std": 99.2856,
+      "claim": "no_difference",
       "explanation": "Simulated benefit on recent_labelled using customer history from trips.csv only; evaluated with 2-std bootstrap rule.",
       "segment_table": [
         {
@@ -195,13 +197,13 @@
           "cluster": 0,
           "n_requests": 1523,
           "mean_est_loss": 138.4636,
-          "share_actioned": 0.1615
+          "share_actioned": 0.1628
         },
         {
           "cluster": 1,
           "n_requests": 395,
           "mean_est_loss": 77.5949,
-          "share_actioned": 0.0557
+          "share_actioned": 0.0506
         },
         {
           "cluster": 2,

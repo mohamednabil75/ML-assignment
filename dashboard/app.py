@@ -82,9 +82,7 @@ if segmentation:
 
 st.header("5. Recommendation")
 top_action_message = (
-    f"Deploy the proposed V4 policy on the public holdout: it uses 340 requests and 8,870 EGP "
-    f"of budget, with an estimated benefit of 10,566.07 EGP. Prioritize the listed benefit-ranked "
-    f"requests and keep segment features out of the operating rule because the segment simulation "
-    f"was worse by 293 EGP."
+    "The V4 policy estimates 10,705 EGP benefit using 8,870 EGP of the 8,874 EGP budget. "
+    "The segment analysis found no clear difference (−112 EGP). These are simulated estimates."
 )
 st.success(top_action_message)
