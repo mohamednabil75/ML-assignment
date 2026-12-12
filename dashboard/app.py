@@ -81,8 +81,11 @@ if segmentation:
     )
 
 st.header("5. Recommendation")
+segment_difference = res.get("decision", {}).get("segments_analysis", {}).get("difference", 0)
 top_action_message = (
-    "The V4 policy estimates 10,705 EGP benefit using 8,870 EGP of the 8,874 EGP budget. "
-    "The segment analysis found no clear difference (−112 EGP). These are simulated estimates."
+    f"The V4 policy estimates {summ.get('est_benefit_total', 0):,.0f} EGP benefit using "
+    f"{summ.get('total_cost', 0):,.0f} EGP of the {summ.get('budget', 0):,.0f} EGP budget. "
+    f"Segments reduce the simulated benefit by {abs(segment_difference):,.0f} EGP "
+    f"(difference {segment_difference:,.0f} EGP). These are simulated estimates."
 )
 st.success(top_action_message)
